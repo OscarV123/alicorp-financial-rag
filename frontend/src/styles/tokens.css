@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  --background: #f4f5fa;
+  --foreground: #202435;
+  --surface: #ffffff;
+  --muted: #eef0f7;
+  --muted-foreground: #4f586c;
+  --primary: #4e4bc4;
+  --primary-hover: #403da8;
+  --primary-foreground: #ffffff;
+  --accent: #e9e9fa;
+  --border: #dcdfea;
+  --control-border: #858ba0;
+  --ring: #6661df;
+  --danger: #b52a43;
+  --glass: #fafbfe;
+  --glass-translucent: #ffffffad;
+  --glass-border: #c5c9e6;
+  --glass-edge: #ffffffb3;
+  --glass-highlight: inset 0 1px 0 #ffffffd9;
+  --composer-shadow: 0 12px 36px -18px #42417c40, 0 2px 8px #32325708;
+  --question-surface: #eaeaf6;
+  --reading-surface: #f7f8fc;
+  --sidebar: #eff1f8;
+  --shadow: 0 14px 48px -26px #32325740, 0 2px 6px #32325706;
+  --overlay: #15172a70;
+  --font-body: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-code: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #11141e;
+  --foreground: #e9eaf3;
+  --surface: #1a1e2b;
+  --muted: #222736;
+  --muted-foreground: #a2a9be;
+  --primary: #b0adff;
+  --primary-hover: #c2bfff;
+  --primary-foreground: #1c194b;
+  --accent: #2a2945;
+  --border: #34394c;
+  --control-border: #777e97;
+  --ring: #b0adff;
+  --danger: #ff9cae;
+  --glass: #1b1f2d;
+  --glass-translucent: #202638ad;
+  --glass-border: #4c5275;
+  --glass-edge: #ffffff08;
+  --glass-highlight: inset 0 1px 0 #ffffff12;
+  --composer-shadow: 0 12px 36px -16px #00000073, 0 2px 6px #0000001a;
+  --question-surface: #25283d;
+  --reading-surface: #151924;
+  --sidebar: #161a26;
+  --shadow: 0 14px 48px -26px #00000080, 0 1px 5px #00000015;
+  --overlay: #050711b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}

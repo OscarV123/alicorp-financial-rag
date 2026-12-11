@@ -1,0 +1,121 @@
+.research-exchange {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.research-exchange + .research-exchange {
+  margin-top: 32px;
+}
+.question-message {
+  width: fit-content;
+  max-width: 90%;
+  margin-left: auto;
+  padding: 12px 17px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 4px 18px;
+  background: var(--question-surface);
+}
+.question-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.question-message h2 {
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.65;
+}
+.assistant-message {
+  margin-top: 22px;
+  padding: 4px 0;
+  border-radius: 12px;
+}
+.assistant-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+.assistant-symbol {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--primary);
+}
+.assistant-message .answer-content {
+  padding: 14px 18px;
+  margin-inline: -1px;
+  border-radius: 12px;
+  background: var(--reading-surface);
+}
+.answer-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.evidence-action {
+  margin-left: -8px;
+  padding-inline: 10px;
+  font-size: 0.8125rem;
+  color: var(--primary);
+}
+.evidence-total {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  background: var(--accent);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+.query-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+.query-loading svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.query-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-left: 2px solid var(--danger);
+  padding: 12px 16px;
+  background: var(--reading-surface);
+}
+@media (max-width: 639px) {
+  .question-message {
+    max-width: 95%;
+    padding: 11px 14px;
+  }
+  .assistant-message .answer-content {
+    padding: 10px 0;
+    background: transparent;
+  }
+  .answer-sources {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}

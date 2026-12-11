@@ -1,0 +1,198 @@
+.dialog-content.help-dialog {
+  max-width: 500px;
+}
+.help-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 62px 16px 24px;
+}
+.help-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.help-body {
+  padding: 0 24px;
+}
+.help-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.help-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.help-facts li > svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.help-facts strong {
+  font-weight: 550;
+  color: var(--foreground);
+}
+.indexed-documents {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+}
+.indexed-documents-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 10px;
+  text-align: left;
+  padding: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    background var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+.indexed-documents-toggle:hover {
+  background: var(--accent);
+}
+.indexed-documents-toggle:active {
+  background: color-mix(in srgb, var(--primary) 10%, var(--accent));
+}
+.indexed-documents-toggle:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+.indexed-documents-toggle > svg {
+  transition: transform calc(var(--duration) + 80ms) var(--ease);
+}
+.indexed-documents-toggle[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.indexed-documents-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows calc(var(--duration) + 80ms) var(--ease),
+    opacity var(--duration) var(--ease);
+}
+.indexed-documents-content[data-expanded='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.indexed-documents-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.indexed-documents ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 14px 14px;
+}
+.indexed-documents li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.indexed-documents li svg {
+  margin-top: 2px;
+}
+.help-project {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.help-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.help-author strong {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.help-project > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 2px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.help-project > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help-action {
+  flex-shrink: 0;
+  padding: 16px 24px 22px;
+}
+.social-link {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transition:
+    transform var(--duration),
+    background var(--duration),
+    border-color var(--duration);
+}
+.social-link:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.social-link:active {
+  transform: translateY(0);
+}
+.social-link img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+[data-theme='dark'] .social-link img[src$='github_icon.svg'] {
+  filter: invert(1);
+}
+@media (max-width: 479px) {
+  .help-header {
+    padding: 20px 56px 16px 18px;
+    gap: 10px;
+  }
+  .help-body {
+    padding-inline: 18px;
+  }
+  .help-action {
+    padding: 14px 18px 18px;
+  }
+  .help-author {
+    font-size: 0.75rem;
+  }
+}

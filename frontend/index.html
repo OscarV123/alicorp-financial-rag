@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Investiga los documentos financieros públicos de Alicorp con respuestas basadas en evidencia y fuentes verificables."
+    />
+    <meta name="theme-color" content="#11141e" />
+    <link rel="icon" href="%BASE_URL%assets/icon.ico" />
+    <title>Alicorp · Investigación financiera</title>
+    <script>
+      try {
+        const preference =
+          localStorage.getItem('alicorp-appearance') || localStorage.getItem('theme') || 'system'
+        const dark =
+          preference === 'dark' ||
+          (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

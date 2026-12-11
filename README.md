@@ -15,10 +15,10 @@ A complete full-stack Retrieval-Augmented Generation (RAG) web app for financial
     - `raw/`: Original financial documents (PDFs) in human-readable format, used as the primary source of truth.
 ---
 - `docs/`: Static frontend published through GitHub Pages.
-    - `assets/`: Images, icons, and other visual resources used by the interface.
-    - `css/`: Stylesheets for layout, panels, responsive behavior, and visual presentation.
-    - `js/`: Frontend logic for chat interaction, API requests, evidence rendering, filters, themes, and UI behavior.
-    - **index.html**: Main entry point of the web interface.
+    - `assets/`: Compiled Vite bundles and original public images/icons.
+    - `pdfjs/`: Preserved PDF.js viewer, worker, and document-reading resources, also mounted by the Python backend.
+    - **index.html**: Compiled entry point. Do not edit generated output manually.
+- `frontend/`: Editable React + TypeScript application, built with Vite, Tailwind CSS, shadcn/ui primitives, and Lucide Icons. See [frontend setup, functional baseline, architecture, and validation](frontend/README.md). `npm run build` updates `docs/` locally without deploying.
 ---
 - `src/`: Source code files for the application.
     - `backend/`: Shared backend utilities used by the FastAPI API layer.

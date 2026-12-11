@@ -1,0 +1,117 @@
+.app-sidebar {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 26px 14px 18px;
+    border-right: 1px solid var(--glass-border);
+    box-shadow: inset -1px 0 0 var(--glass-edge);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-inline: 12px;
+    width: fit-content;
+  }
+  .brand-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+    box-shadow: var(--glass-highlight);
+  }
+  .brand-name {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .brand-caption {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted-foreground);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 38px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+    transition:
+      background var(--duration),
+      color var(--duration),
+      border-color var(--duration);
+  }
+  .nav-item > svg {
+    flex-shrink: 0;
+  }
+  .nav-item:hover {
+    background: color-mix(in srgb, var(--accent) 65%, transparent);
+    color: var(--foreground);
+  }
+  .nav-item.is-active {
+    color: var(--primary);
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    box-shadow: var(--glass-highlight);
+  }
+  .nav-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-family: var(--font-code);
+  }
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 18px 6px 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .sidebar-footer > button {
+    font-size: 0.8125rem;
+    gap: 8px;
+    padding-inline: 6px;
+  }
+  .sidebar-footer > button svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 540px) {
+  .app-sidebar {
+    padding-block: 14px;
+    overflow-y: auto;
+  }
+  .sidebar-nav {
+    padding-top: 20px;
+  }
+  .sidebar-footer {
+    padding-top: 12px;
+    flex-shrink: 0;
+  }
+}

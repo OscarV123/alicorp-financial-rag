@@ -1,266 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-    <title>RAG financiero</title>
-    <link rel="stylesheet" href="./css/index.css"/>
-    <link rel="stylesheet" href="./css/left_panel.css"/>
-    <link rel="stylesheet" href="./css/mid_panel.css"/>
-    <link rel="stylesheet" href="./css/right_panel.css"/>
-    <link rel="stylesheet" href="./css/responsive.css"/>
-    <link rel="icon" href="./assets/icon.ico"/>
-</head>
-<body>
-    <div class="modal-backdrop" id="disclaimer-backdrop">
-        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
-            <h2 id="disclaimer-title">¡Gracias por probar!</h2>
-            <p>
-                Este chatbot ofrece información basada en documentos financieros <b>públicos</b> de Alicorp mediante IA.
-                Las respuestas pueden contener errores o imprecisiones.
-                Detalles a tomar en cuenta:<br><br>
-                1. Las citas pueden ser imprecisas (máximo +-3 páginas); recomiendo verificarlas con los documentos originales.<br>
-                2. El límite de consultas es de 5 por minuto y 70 por día<br>
-                3. Este chatbot no tiene multiturno, ni memoria de conversación.<br>
-                4. Solo se han indexado los siguientes documentos:
-                <a href="#" id="toggle-docs" style="color:var(--accent); text-decoration:underline; cursor:pointer;">Ver más</a>
-                <span id="docs-list" hidden style="font-size: 12px;"><br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Reportes de resultados 4T (2024)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Estados financieros separados (2022)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Estados financieros consolidados (2023)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Hechos de importancia (Diciembre-2022)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Hechos de importancia (Febrero-2023)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Hechos de importancia (Diciembre-2023)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Hechos de importancia (Febrero-2024)<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;- Hechos de importancia (Septiembre-2024)
-                </span>
-                <br><br>
-                Esta aplicación fue desarrollada únicamente por mí, así que cualquier feedback es bienvenido.
-            </p>
-            <button id="disclaimer-accept" class="disclaimer-btn">Entendido</button>
-        </div>
-    </div>
-    
-    <section class="left-panel" id="left-panel">
-        <div class="evidence-box">
-            <h2>Evidencia</h2>
-            
-        </div>
-    </section>
-
-    <section class="mid-panel">
-        <header class="descriptive-title">
-            <div class="title-bar">
-                <button class="hamburger hamburger-left" id="btn-left" aria-label="Abrir Evidence">
-                    <img class="hamburger-icon" src="./assets/libro_abierto.png" alt="" aria-hidden="true">
-                </button>
-
-                <div class="title-inner">
-                    <h1>Alicorp Financial Rag (Retrieval-Augmented Generation)</h1>
-                </div>
-
-                <button class="hamburger hamburger-right" id="btn-right" aria-label="Abrir Filtros">
-                    <img class="hamburger-icon" src="./assets/filtrar.png" alt="" aria-hidden="true">
-                </button>
-            </div>
-        </header>
-
-        <main class="chat-area">
-            
-            <div class="message-bot">
-                <p class="msg-text">¡Hola! Pregúntame lo que necesites sobre los EEFF, Hechos de Importancia o reportes de resultados de Alicorp.
-            </div>
-
-        </main>
-
-        <div class="suggested-questions" id="suggested-questions"></div>
-
-        <div class="composer">
-            <div class="composer-inner">
-                <textarea
-                    id="question"
-                    name="rag_question_2026"
-                    type="text"
-                    placeholder="Usa filtros para mejorar la calidad de la respuesta..."
-                    autocomplete="new-password"
-                    autocapitalize="off"
-                    autocorrect="off"
-                    spellcheck="false"
-                ></textarea>
-                <button id="random-btn" class="send-btn random-btn" aria-label="Pregunta aleatoria">
-                    <span aria-hidden="true">💡</span>
-                </button>
-                <button id="send-btn" class="send-btn" aria-label="Enviar">
-                    <span class="send-tri" aria-hidden="true"></span>
-                </button>
-            </div>
-            <div id="counter" class="counter">0/500</div>
-        </div>
-    </section>
-    
-    <aside class="right-panel" id="right-panel">
-        <div class="right-card" id="right-card">
-            <h3>Redes sociales</h3>
-
-            <div class="social-row">
-                <a class="social" href="https://github.com/OscarV123?tab=overview" target="_blank" rel="noopener">
-                    <img class="social-icon icon-gh" src="./assets/github_icon.svg" alt="GitHub">
-                </a>
-
-                <a class="social" href="https://www.linkedin.com/in/oscar-valderrama-bautista" target="_blank" rel="noopener">
-                    <img class="social-icon icon-in" src="./assets/linkedin_icon.svg" alt="LinkedIn">
-                </a>
-
-                <a class="social" href="https://www.youtube.com/@FishyMIDI" target="_blank" rel="noopener">
-                    <img class="social-icon icon-yt" src="./assets/youtube.png" alt="YouTube">
-                </a>
-            </div>
-
-            <p class="right-subtitle">Enlace a mi otro proyecto</p>
-
-            <a class="project-link" href="https://github.com/OscarV123/image-classification-resnet18" target="_blank" rel="noopener">
-                <img class="project-avatar" src="./assets/profile.jpg" alt="Avatar">
-                <span>image-classification-resnet18</span>
-            </a>
-        </div>
-
-        <div class="right-card filters-card" id="right-card-filters-card">
-            <h3>Filtrar por</h3>
-
-            <label class="filter-label" for="fYear">Año</label>
-            <select id="fYear" class="filter-select">
-                <option value="">Todos</option>
-                <option>2024</option>
-                <option>2023</option>
-                <option>2022</option>
-            </select>
-
-            <label class="filter-label" for="fDoc">Tipo de documento</label>
-            <select id="fDoc" class="filter-select">
-                <option value="">Todos</option>
-                <option>Estados financieros</option>
-                <option>Hecho de importancia</option>
-                <option>Reporte de resultados</option>
-            </select>
-        </div>
-
-        <div class="right-card response-card" id="right-card-response">
-            <h3>Tipo de respuesta</h3>
-
-            <div class="response-row">
-                <div class="toggle-wrapper">
-                    <span class="toggle-label left">Estricto</span>
-
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="responseMode">
-                        <span class="slider"></span>
-                    </label>
-                    <span class="toggle-label right">Explicatorio</span>
-                </div>
-
-                <div class="evidence-inline">
-                    <label class="evidence-label" for="responseTopK">
-                        Cantidad de evidencia
-                    </label>
-
-                    <div class="stepper">
-                        <button type="button" class="step-btn" id="minusBtn">−</button>
-                        <input
-                            type="number"
-                            id="responseTopK"
-                            class="response-input"
-                            min="1"
-                            max="10"
-                            value="5"
-                            inputmode="numeric"
-                            pattern="[0-9]*"
-                        />
-                        <button type="button" class="step-btn" id="plusBtn">+</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="right-card response-card" id="right-card-response">
-            <h3>Documentos</h3>
-
-            <div class="docs-scroll" id="docs-scroll">
-                <div class="doc-card" data-doc-id="ReporteNoAuditado_4T-2024">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Reportes de resultados 4T (2024)</span>
-                </div>
-                <div class="doc-card" data-doc-id="Informe_Auditado_EEFF_Separados_2022">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Estados financieros separados (2022)</span>
-                </div>
-                <div class="doc-card" data-doc-id="Informe_Auditado_EEFF_Consolidados_2023">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Estados financieros consolidados (2023)</span>
-                </div>
-                <div class="doc-card" data-doc-id="HechosDeImportancia_Otros_Diciembre-2022">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Hechos de importancia (Diciembre-2022)</span>
-                </div>
-                <div class="doc-card" data-doc-id="HechosDeImportancia_ConvocatoriaAJuntaDeAccionistas_Febrero-2023">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Hechos de importancia (Febrero-2023)</span>
-                </div>
-                <div class="doc-card" data-doc-id="HechosDeImportancia_EmisionDeValores_Diciembre-2023">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Hechos de importancia (Diciembre-2023)</span>
-                </div>
-                <div class="doc-card" data-doc-id="HechosDeImportancia_ConvocatoriaAJuntaDeAccionistas_Febrero-2024">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Hechos de importancia (Febrero-2024)</span>
-                </div>
-                <div class="doc-card" data-doc-id="HechosDeImportancia_Recompra-Redencion-Rescate_Septiembre-2024">
-                    <img src="./assets/pdf_imagen.png" alt="" class="doc-icon">
-                    <span class="doc-name">Hechos de importancia (Septiembre-2024)</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="theme-row">
-            <button class="theme-btn is-active" type="button" data-theme="light" aria-label="Tema claro">
-                <img src="./assets/tema_claro.png" alt="Tema claro">
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="dark" aria-label="Tema oscuro">
-                <img src="./assets/tema_oscuro.png" alt="Tema oscuro">
-            </button>
-        </div>
-    </aside>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
-    <script src="./js/theme.js"></script>
-    <script src="./js/responsive.js"></script>
-    <script src="./js/composer.js"></script>
-    <script src="./js/evidences.js"></script>
-    <script src="./js/filters.js"></script>
-    <script src="./js/chat.js"></script>
-    <script src="./js/ui.js"></script>
-    <script src="./js/index.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="Investiga los documentos financieros públicos de Alicorp con respuestas basadas en evidencia y fuentes verificables."
+    />
+    <meta name="theme-color" content="#11141e" />
+    <link rel="icon" href="/alicorp-financial-rag/assets/icon.ico" />
+    <title>Alicorp · Investigación financiera</title>
     <script>
-        const backdrop = document.getElementById("disclaimer-backdrop");
-        const acceptBtn = document.getElementById("disclaimer-accept");
-
-        acceptBtn.addEventListener("click", () => {
-            backdrop.hidden = true;
-
-            window.scrollTo({
-                top: 0,
-                left: 0,
-                behavior: "instant"
-            });
-
-            const chatArea = document.querySelector(".chat-area");
-            if (chatArea) {
-                chatArea.scrollTop = 0;
-            }
-        });
+      try {
+        const preference =
+          localStorage.getItem('alicorp-appearance') || localStorage.getItem('theme') || 'system'
+        const dark =
+          preference === 'dark' ||
+          (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+      }
     </script>
-    <div class="overlay" id="overlay" hidden></div>
-</div>
-</body>
+    <script type="module" crossorigin src="/alicorp-financial-rag/assets/index-B-MAjoCl.js"></script>
+    <link rel="stylesheet" crossorigin href="/alicorp-financial-rag/assets/index-BIhyrsdZ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

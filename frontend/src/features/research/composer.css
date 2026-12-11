@@ -1,0 +1,174 @@
+.composer {
+  width: min(100%, 812px);
+  margin-inline: auto;
+  padding: 12px 14px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-highlight), var(--composer-shadow);
+  transition:
+    border-color var(--duration),
+    box-shadow var(--duration);
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+  box-shadow:
+    var(--glass-highlight),
+    0 0 0 3px color-mix(in srgb, var(--primary) 9%, transparent),
+    var(--composer-shadow);
+}
+.composer-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(1.5em + 16px);
+  max-height: min(160px, 24dvh);
+  padding: 8px 2px;
+  resize: none;
+  overflow-y: auto;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+  scrollbar-width: thin;
+}
+.composer textarea::placeholder {
+  color: var(--muted-foreground);
+}
+.composer textarea:disabled {
+  opacity: 0.65;
+}
+.submit-query {
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin-bottom: 2px;
+}
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.composer-tool {
+  min-height: 36px;
+  height: auto;
+  padding-block: 4px;
+  padding-inline: 9px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+.composer-tool svg {
+  width: 16px;
+  height: 16px;
+}
+.composer-tool[aria-label='Sugerir una pregunta'] {
+  width: 36px;
+  padding: 0;
+}
+.composer-settings {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.query-count {
+  padding-inline: 4px;
+  color: var(--muted-foreground);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.filter-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 18px;
+  height: 18px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 0.75rem;
+  border-radius: 5px;
+}
+.filters-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.filters-dialog fieldset {
+  min-inline-size: 0;
+}
+.filters-dialog > .dialog-scroll > fieldset {
+  background: transparent;
+  border: 0;
+  padding: 12px 0 16px;
+  margin-top: 12px;
+}
+.filters-dialog > .dialog-scroll > fieldset > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.evidence-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  padding: 2px;
+  background: var(--surface);
+}
+.evidence-stepper input {
+  -moz-appearance: textfield;
+}
+.evidence-stepper input::-webkit-inner-spin-button,
+.evidence-stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+@media (max-width: 479px) {
+  .composer {
+    padding: 10px 10px 6px;
+    border-radius: 18px;
+  }
+  .composer-toolbar {
+    gap: 2px;
+  }
+  .composer-settings {
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+  .composer-tool {
+    padding-inline: 7px;
+  }
+  .query-count {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 359px) {
+  .composer-toolbar {
+    flex-wrap: wrap;
+  }
+  .composer-toolbar > div:last-child {
+    margin-left: auto;
+  }
+}
+@media (max-height: 540px) {
+  .composer {
+    padding-top: 6px;
+  }
+  .composer textarea {
+    max-height: 96px;
+  }
+}

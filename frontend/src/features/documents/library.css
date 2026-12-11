@@ -1,0 +1,51 @@
+.library-search {
+  position: relative;
+  display: block;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.library-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.library-search .library-search-input {
+  padding-inline-start: 44px;
+  padding-inline-end: 12px;
+  border-radius: 11px;
+  transition:
+    border-color var(--duration),
+    box-shadow var(--duration),
+    background var(--duration);
+}
+.library-search .library-search-input:hover {
+  border-color: var(--primary);
+}
+.library-search .library-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.library-search .library-search-input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.library-document {
+  transition:
+    background var(--duration),
+    color var(--duration),
+    box-shadow var(--duration),
+    transform var(--duration);
+}
+.library-document:active {
+  transform: translateY(1px);
+}
+.library-document:focus-visible {
+  outline-offset: 0;
+}
